@@ -2,12 +2,42 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TaskFlow · Team board</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:4vw;background:#f6f7f9;color:#172e34;font:16px system-ui}header,section,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dce2e5;padding-bottom:20px}strong{font-size:22px}strong:before{content:'✓';color:white;background:#08786d;padding:3px 9px;border-radius:10px;margin-right:10px}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin-bottom:14px}p,small{color:#53666c}form,article{background:white;padding:18px;border:1px solid #dfe6e8;border-radius:14px;margin:15px 0}form{align-items:end;margin:28px 0}label{font-size:13px;font-weight:600;flex:1;min-width:135px}label:first-child{flex:2}input,button,select{font:inherit;padding:11px;border-radius:8px;border:1px solid #cedadd;background:white;color:inherit}input{display:block;width:100%;margin-top:7px;font-size:15px}button,select{cursor:pointer;font-size:14px}form button{background:#06695e;color:white;padding:12px 20px}section{align-items:start}section>div{background:#e9edf1;border-radius:16px;padding:15px;flex:1;min-width:min(275px,100%)}h2{font-size:16px;margin:4px}h2:before{content:'●';color:#728499;margin-right:8px}div:nth-child(2)>h2:before{color:#dd902b}div:nth-child(3)>h2:before{color:#078675}article{overflow-wrap:anywhere}article button{border:0;color:#9b3636;float:right}article:after{content:'';display:block;clear:both}footer{margin:30px 0}
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:4vw;background:#f6f7f9;color:#172e34;font:16px system-ui}header,section,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dce2e5;padding-bottom:20px}strong{font-size:22px}strong:before{content:'✓';color:white;background:#08786d;padding:3px 9px;border-radius:10px;margin-right:10px}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin-bottom:14px}p,small{color:#53666c}form,article{background:white;padding:18px;border:1px solid #dfe6e8;border-radius:14px;margin:15px 0}form{align-items:end;margin:28px 0}label{font-size:13px;font-weight:600;flex:1;min-width:135px}label:first-child{flex:2}input,button,select{font:inherit;padding:11px;border-radius:8px;border:1px solid #cedadd;background:white;color:inherit}input{display:block;width:100%;margin-top:7px;font-size:15px}button,select{cursor:pointer;font-size:14px}form button{background:#06695e;color:white;padding:12px 20px}section{align-items:start}section>div{background:#e9edf1;border-radius:16px;padding:15px;flex:1;min-width:min(275px,100%)}h2{font-size:16px;margin:4px}section h2:before{content:'●';color:#728499;margin-right:8px}div:nth-child(2)>h2:before{color:#dd902b}div:nth-child(3)>h2:before{color:#078675}article{overflow-wrap:anywhere}article button{border:0;color:#9b3636;float:right}article:after{content:'';display:block;clear:both}footer{margin:30px 0}
+
+dialog{width:min(450px,94vw);border:0;border-radius:20px;color:inherit;padding:24px}
+dialog::backdrop{background:#102e4070}
+form{display:grid;border:0;padding:0;margin-bottom:0}
+form button[type=button]{background:#edf2f4;color:#18343b}
+select{width:100%;margin-top:7px}
+nav,.title,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.title{justify-content:space-between;margin:30px 0 8px}
+h1{margin:0}
+#new{background:#06695e;color:white;font-weight:600;padding:13px 22px}
+nav{margin:24px 0 16px}
+nav input,nav select{width:auto;margin:0;min-width:0}
+nav input{flex:1 1 240px}
+article b{display:block;margin-top:14px}
+.badge{margin-right:6px;font-size:12px;border-radius:6px;background:#edf2fa;color:#365489;padding:4px 8px;font-weight:600}
+.High,.late{color:#a33122;background:#fff0ea}
+.Low{background:#e5f6ec;color:#226142}
+.actions{margin-top:12px;gap:4px}
+.actions select{flex:1;min-width:110px;margin:0}
+.actions button{padding:10px 6px}
+.actions button:first-of-type{color:#06695e}
+progress{width:100%;accent-color:#08786d;height:10px}
+button:hover{filter:brightness(.94)}
 </style>
 <header><strong>TaskFlow</strong><small>Personal workspace</small></header>
-<main><h1>Team board</h1><p id="summary" aria-live="polite"></p>
-<form><label>Task<input name="task" required maxlength="140" placeholder="What needs doing?"></label>
+<main><div class="title"><h1>Team board</h1><button id="new">+ New task</button></div><p id="summary" aria-live="polite"></p>
+<progress aria-label="Board completion" value="0" max="1"></progress>
+<nav aria-label="Filter tasks">
+<input id="search" type="search" aria-label="Search tasks or people" placeholder="Search tasks or people">
+<select id="priority" aria-label="Filter priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+<select id="deadline" aria-label="Filter deadline"><option value="">All dates</option><option>Overdue</option><option>Due today</option></select>
+<button id="reset">Clear filters</button></nav>
+<dialog><h2 id="heading">New task</h2><form><label>Task<input name="task" required maxlength="140" placeholder="What needs doing?"></label>
 <label>Assigned to<input name="owner" required maxlength="60" placeholder="Name"></label>
-<label>Due date<input name="due" type="date" required></label><button>+ Add task</button></form>
+<label>Due date<input name="due" type="date" required></label><label>Priority<select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+<button>Save task</button><button type="button" id="cancel">Cancel</button></form></dialog>
 <section aria-label="Board"></section></main><footer><small>Saved in this browser only. Team members won’t receive notifications.</small></footer>
 <script src="board.js"></script><script src="app.js"></script></html>
