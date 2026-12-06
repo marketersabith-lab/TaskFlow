@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskFlow · Team board</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:4vw;background:#f6f7f9;color:#172e34;font:16px system-ui}header,section,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #dce2e5;padding-bottom:20px}strong{font-size:22px}strong:before{content:'✓';color:white;background:#08786d;padding:3px 9px;border-radius:10px;margin-right:10px}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin-bottom:14px}p,small{color:#53666c}form,article{background:white;padding:18px;border:1px solid #dfe6e8;border-radius:14px;margin:15px 0}form{align-items:end;margin:28px 0}label{font-size:13px;font-weight:600;flex:1;min-width:135px}label:first-child{flex:2}input,button,select{font:inherit;padding:11px;border-radius:8px;border:1px solid #cedadd;background:white;color:inherit}input{display:block;width:100%;margin-top:7px;font-size:15px}button,select{cursor:pointer;font-size:14px}form button{background:#06695e;color:white;padding:12px 20px}section{align-items:start}section>div{background:#e9edf1;border-radius:16px;padding:15px;flex:1;min-width:min(275px,100%)}h2{font-size:16px;margin:4px}h2:before{content:'●';color:#728499;margin-right:8px}div:nth-child(2)>h2:before{color:#dd902b}div:nth-child(3)>h2:before{color:#078675}article{overflow-wrap:anywhere}article button{border:0;color:#9b3636;float:right}article:after{content:'';display:block;clear:both}footer{margin:30px 0}
+</style>
+<header><strong>TaskFlow</strong><small>Personal workspace</small></header>
+<main><h1>Team board</h1><p id="summary" aria-live="polite"></p>
+<form><label>Task<input name="task" required maxlength="140" placeholder="What needs doing?"></label>
+<label>Assigned to<input name="owner" required maxlength="60" placeholder="Name"></label>
+<label>Due date<input name="due" type="date" required></label><button>+ Add task</button></form>
+<section aria-label="Board"></section></main><footer><small>Saved in this browser only. Team members won’t receive notifications.</small></footer>
+<script src="board.js"></script><script src="app.js"></script></html>
